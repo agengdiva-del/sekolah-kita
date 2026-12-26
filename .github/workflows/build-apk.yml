@@ -50,7 +50,7 @@ jobs:
           sdkmanager "platforms;android-37" || true
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm install --no-audit --no-fund --legacy-peer-deps
 
       - name: Build web application
         run: npm run build
