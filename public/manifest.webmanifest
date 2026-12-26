@@ -1,0 +1,25 @@
+{
+  "name": "SMPN 1 Arjawinangun",
+  "short_name": "SMPN 1 Arj",
+  "description": "Portal sekolah SMPN 1 Arjawinangun untuk presensi siswa, jadwal pelajaran, dan pengumuman sekolah.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F7FB",
+  "theme_color": "#16467A",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "./app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

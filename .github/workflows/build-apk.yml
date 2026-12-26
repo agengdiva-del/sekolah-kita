@@ -1,0 +1,148 @@
+name: Build Android APK - SMPN 1 Arjawinangun
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: 'Jenis build APK'
+        required: false
+        default: 'debug'
+        type: choice
+        options:
+          - debug
+          - release
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: Build APK (Capacitor Android)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24 (required by Capacitor CLI 9+)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Setup Java JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+
+      - name: Accept Android SDK licenses & install API 37
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platforms;android-37" || true
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build web application
+        run: npm run build
+
+      - name: Initialize & sync Capacitor Android
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Generate Android app icon from SVG
+        run: |
+          if [ -f "public/app-icon.svg" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin > /dev/null 2>&1 || true
+            if command -v rsvg-convert >/dev/null 2>&1; then
+              mkdir -p android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi
+              rsvg-convert -w 48 -h 48 public/app-icon.svg -o android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+              rsvg-convert -w 48 -h 48 public/app-icon.svg -o android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png
+              rsvg-convert -w 108 -h 108 public/app-icon.svg -o android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png
+              rsvg-convert -w 72 -h 72 public/app-icon.svg -o android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+              rsvg-convert -w 72 -h 72 public/app-icon.svg -o android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png
+              rsvg-convert -w 162 -h 162 public/app-icon.svg -o android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png
+              rsvg-convert -w 96 -h 96 public/app-icon.svg -o android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+              rsvg-convert -w 96 -h 96 public/app-icon.svg -o android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png
+              rsvg-convert -w 216 -h 216 public/app-icon.svg -o android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png
+              rsvg-convert -w 144 -h 144 public/app-icon.svg -o android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+              rsvg-convert -w 144 -h 144 public/app-icon.svg -o android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png
+              rsvg-convert -w 324 -h 324 public/app-icon.svg -o android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png
+              rsvg-convert -w 192 -h 192 public/app-icon.svg -o android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+              rsvg-convert -w 192 -h 192 public/app-icon.svg -o android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
+              rsvg-convert -w 432 -h 432 public/app-icon.svg -o android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png
+              rm -f android/app/src/main/res/drawable-v24/ic_launcher_foreground.xml
+              # Update adaptive icon background color to match school navy (#16467A)
+              cat > android/app/src/main/res/values/ic_launcher_background.xml << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">#16467A</color>
+          </resources>
+          EOF
+            fi
+          fi
+
+      - name: Set Android app label
+        run: |
+          if [ -f "android/app/src/main/res/values/strings.xml" ]; then
+            sed -i 's/<string name="app_name">.*<\/string>/<string name="app_name">SMPN 1 Arjawinangun<\/string>/g' android/app/src/main/res/values/strings.xml
+            sed -i 's/<string name="title_activity_main">.*<\/string>/<string name="title_activity_main">SMPN 1 Arjawinangun<\/string>/g' android/app/src/main/res/values/strings.xml
+          fi
+
+      - name: Check optional release keystore secrets
+        id: keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "has_keystore=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_keystore=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x android/gradlew
+
+      - name: Build Debug APK (langsung siap install)
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_type != 'release' || steps.keystore.outputs.has_keystore != 'true' }}
+        working-directory: android
+        run: |
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../SMPN1-Arjawinangun.apk
+
+      - name: Build Signed Release APK (jika GitHub Secrets keystore tersedia)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_type == 'release' && steps.keystore.outputs.has_keystore == 'true' }}
+        working-directory: android
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE }}
+          KS_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_B64" | base64 --decode > app/release.keystore
+          ./gradlew assembleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file=release.keystore \
+            -Pandroid.injected.signing.store.password="$KS_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+          rm -f app/release.keystore
+          cp app/build/outputs/apk/release/app-release.apk ../SMPN1-Arjawinangun-release.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SMPN1-Arjawinangun-APK
+          path: SMPN1-Arjawinangun*.apk
+          retention-days: 30

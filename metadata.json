@@ -1,0 +1,6 @@
+{
+  "name": "SMPN 1 Arjawinangun",
+  "description": "Aplikasi portal sekolah SMPN 1 Arjawinangun untuk presensi siswa, jadwal pelajaran, dan pengumuman sekolah yang ramah perangkat mobile.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
