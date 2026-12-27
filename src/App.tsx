@@ -37,12 +37,12 @@ import { ProfilView } from './components/ProfilView';
 import { ImageWithFallback } from './components/ImageWithFallback';
 
 const STORAGE_KEYS = {
-  todayAttendance: 'smpn1_today_attendance_v2',
-  history: 'smpn1_attendance_history_v1',
-  roster: 'smpn1_class_roster_v1',
-  announcements: 'smpn1_announcements_v1',
-  savedIds: 'smpn1_saved_announcements_v1',
-  role: 'smpn1_user_role_v1',
+  todayAttendance: 'smpn21_today_attendance_v1',
+  history: 'smpn21_attendance_history_v1',
+  roster: 'smpn21_class_roster_v1',
+  announcements: 'smpn21_announcements_v1',
+  savedIds: 'smpn21_saved_announcements_v1',
+  role: 'smpn21_user_role_v1',
 };
 
 function readStorage<T>(key: string, fallback: T): T {
@@ -296,7 +296,7 @@ export default function App() {
           <SchoolLogo size={32} />
           <div className="min-w-0">
             <p className="text-xs font-extrabold text-[#16467A] leading-tight truncate">
-              SMPN 1 Arjawinangun
+              SMPN 21 Arjawinangun
             </p>
             <p className="text-[11px] text-slate-500 truncate">Portal Sekolah</p>
           </div>

@@ -1,7 +1,7 @@
 {
-  "name": "SMPN 1 Arjawinangun",
-  "short_name": "SMPN 1 Arj",
-  "description": "Portal sekolah SMPN 1 Arjawinangun untuk presensi siswa, jadwal pelajaran, dan pengumuman sekolah.",
+  "name": "SMPN 21 Arjawinangun",
+  "short_name": "SMPN 21 Arj",
+  "description": "Portal sekolah SMPN 21 Arjawinangun untuk presensi siswa, jadwal pelajaran, dan pengumuman sekolah.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

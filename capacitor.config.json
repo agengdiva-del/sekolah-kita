@@ -1,6 +1,6 @@
 {
-  "appId": "id.sch.smpn1arjawinangun.portal",
-  "appName": "SMPN 1 Arjawinangun",
+  "appId": "id.sch.smpn21arjawinangun.portal",
+  "appName": "SMPN 21 Arjawinangun",
   "webDir": "dist",
   "backgroundColor": "#F4F7FB",
   "android": {

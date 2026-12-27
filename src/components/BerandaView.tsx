@@ -113,7 +113,7 @@ export const BerandaView: React.FC<BerandaViewProps> = ({
               Halo, {firstName}
             </h1>
             <p className="text-xs text-slate-500 truncate">
-              {user.className} · SMPN 1 Arjawinangun
+              {user.className} · SMPN 21 Arjawinangun
             </p>
           </div>
         </div>
@@ -138,7 +138,7 @@ export const BerandaView: React.FC<BerandaViewProps> = ({
         <div className="lg:col-span-7 relative rounded-2xl overflow-hidden bg-[#16467A] h-28 sm:h-32">
           <ImageWithFallback
             src={SCHOOL_IMAGES.campusBanner}
-            alt="Gedung SMPN 1 Arjawinangun"
+            alt="Gedung SMPN 21 Arjawinangun"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0F2F57]/90 via-[#16467A]/65 to-transparent flex flex-col justify-end p-4">
@@ -146,7 +146,7 @@ export const BerandaView: React.FC<BerandaViewProps> = ({
               {todayInfo.fullLabel}
             </p>
             <h2 className="text-sm sm:text-base font-extrabold text-white leading-snug">
-              SMPN 1 Arjawinangun · Cerdas &amp; Berkarakter
+              SMPN 21 Arjawinangun · Cerdas &amp; Berkarakter
             </h2>
           </div>
         </div>

@@ -12,7 +12,7 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
   src,
   alt,
   className = '',
-  fallbackTitle = 'SMPN 1 Arjawinangun',
+  fallbackTitle = 'SMPN 21 Arjawinangun',
 }) => {
   const [hasError, setHasError] = useState(false);
 

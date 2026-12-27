@@ -112,7 +112,7 @@ export const PengumumanView: React.FC<PengumumanViewProps> = ({
         <div className="min-w-0">
           <h1 className="text-lg sm:text-xl font-bold text-slate-900 truncate">Pengumuman Sekolah</h1>
           <p className="text-xs text-slate-500 truncate">
-            Info resmi &amp; edaran SMPN 1 Arjawinangun
+            Info resmi &amp; edaran SMPN 21 Arjawinangun
           </p>
         </div>
 

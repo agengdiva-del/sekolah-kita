@@ -39,7 +39,7 @@ export const ProfilView: React.FC<ProfilViewProps> = ({
       <div className="flex items-center justify-between gap-3">
         <div>
           <h1 className="text-lg sm:text-xl font-bold text-slate-900">Profil &amp; Akademik</h1>
-          <p className="text-xs text-slate-500">SMPN 1 Arjawinangun</p>
+          <p className="text-xs text-slate-500">SMPN 21 Arjawinangun</p>
         </div>
 
         <button
@@ -71,7 +71,7 @@ export const ProfilView: React.FC<ProfilViewProps> = ({
                 {user.role === 'guru' ? 'NIP' : 'NIS'} : {user.nisOrNip}
               </p>
               <p className="text-xs font-semibold text-[#1F6FEB] mt-0.5 truncate">
-                {user.className} · SMPN 1 Arjawinangun
+                {user.className} · SMPN 21 Arjawinangun
               </p>
             </div>
           </div>
@@ -144,7 +144,7 @@ export const ProfilView: React.FC<ProfilViewProps> = ({
               </button>
               {openSection === 'sekolah' && (
                 <div className="px-4 pb-3 pt-1 text-xs text-slate-600 space-y-1">
-                  <p className="font-semibold text-slate-800">SMP Negeri 1 Arjawinangun</p>
+                  <p className="font-semibold text-slate-800">SMP Negeri 21 Arjawinangun</p>
                   <p>Jl. Pahlawan No. 1, Arjawinangun, Kab. Cirebon 45162</p>
                 </div>
               )}

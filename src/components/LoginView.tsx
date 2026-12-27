@@ -11,7 +11,7 @@ interface LoginViewProps {
 
 export const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
   const [identifier, setIdentifier] = useState('242508014');
-  const [password, setPassword] = useState('smpn1arj2026');
+  const [password, setPassword] = useState('smpn21arj2026');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [error, setError] = useState('');
@@ -39,7 +39,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
       <div className="hidden lg:flex lg:col-span-7 relative overflow-hidden bg-[#16467A] text-white flex-col justify-between p-10">
         <ImageWithFallback
           src={SCHOOL_IMAGES.campusBanner}
-          alt="Gedung SMPN 1 Arjawinangun"
+          alt="Gedung SMPN 21 Arjawinangun"
           className="absolute inset-0 w-full h-full object-cover opacity-35"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0D2C52] via-[#16467A]/80 to-[#16467A]/70" />
@@ -49,14 +49,14 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
             <SchoolLogo size={36} />
           </div>
           <div>
-            <p className="text-base font-bold tracking-tight">SMPN 1 Arjawinangun</p>
+            <p className="text-base font-bold tracking-tight">SMPN 21 Arjawinangun</p>
             <p className="text-xs text-blue-100">Kabupaten Cirebon · Jawa Barat</p>
           </div>
         </div>
 
         <div className="relative z-10 max-w-lg my-auto">
           <h1 className="text-3xl font-extrabold tracking-tight leading-tight mb-3 text-balance">
-            Portal Akademik &amp; Presensi SMPN 1 Arjawinangun
+            Portal Akademik &amp; Presensi SMPN 21 Arjawinangun
           </h1>
           <p className="text-sm text-blue-100 leading-relaxed mb-6">
             Akses presensi harian, jadwal pelajaran, dan pengumuman resmi sekolah dalam satu tampilan yang ringkas dan cepat.
@@ -78,7 +78,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
         </div>
 
         <p className="relative z-10 text-xs text-blue-200">
-          SMPN 1 Arjawinangun · Cerdas · Berkarakter · Berprestasi
+          SMPN 21 Arjawinangun · Cerdas · Berkarakter · Berprestasi
         </p>
       </div>
 
@@ -90,7 +90,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
               <SchoolLogo size={42} />
             </div>
             <h1 className="text-xl font-extrabold text-[#16467A] tracking-tight">
-              SMPN 1 Arjawinangun
+              SMPN 21 Arjawinangun
             </h1>
             <p className="text-xs text-slate-500 mt-0.5">
               Satu Aplikasi untuk Pendidikan yang Lebih Baik
@@ -148,7 +148,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
 
             {forgotNotice && (
               <p className="text-xs text-slate-600 bg-blue-50 border border-blue-100 rounded-xl px-3 py-2">
-                Hubungi Wali Kelas atau Tata Usaha SMPN 1 Arjawinangun untuk reset kata sandi.
+                Hubungi Wali Kelas atau Tata Usaha SMPN 21 Arjawinangun untuk reset kata sandi.
               </p>
             )}
 
@@ -208,7 +208,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLogin }) => {
         <div className="lg:hidden relative h-16 overflow-hidden">
           <ImageWithFallback
             src={SCHOOL_IMAGES.campusBanner}
-            alt="SMPN 1 Arjawinangun"
+            alt="SMPN 21 Arjawinangun"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#16467A]/90 via-[#16467A]/60 to-transparent flex items-end justify-center pb-2 px-4">

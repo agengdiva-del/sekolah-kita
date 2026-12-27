@@ -1,4 +1,4 @@
-name: Build Android APK - SMPN 1 Arjawinangun
+name: Build Android APK - SMPN 21 Arjawinangun
 
 on:
   push:
@@ -97,8 +97,8 @@ jobs:
       - name: Set Android app label
         run: |
           if [ -f "android/app/src/main/res/values/strings.xml" ]; then
-            sed -i 's/<string name="app_name">.*<\/string>/<string name="app_name">SMPN 1 Arjawinangun<\/string>/g' android/app/src/main/res/values/strings.xml
-            sed -i 's/<string name="title_activity_main">.*<\/string>/<string name="title_activity_main">SMPN 1 Arjawinangun<\/string>/g' android/app/src/main/res/values/strings.xml
+            sed -i 's/<string name="app_name">.*<\/string>/<string name="app_name">SMPN 21 Arjawinangun<\/string>/g' android/app/src/main/res/values/strings.xml
+            sed -i 's/<string name="title_activity_main">.*<\/string>/<string name="title_activity_main">SMPN 21 Arjawinangun<\/string>/g' android/app/src/main/res/values/strings.xml
           fi
 
       - name: Check optional release keystore secrets
@@ -120,7 +120,7 @@ jobs:
         working-directory: android
         run: |
           ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../SMPN1-Arjawinangun.apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../SMPN21-Arjawinangun.apk
 
       - name: Build Signed Release APK (jika GitHub Secrets keystore tersedia)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_type == 'release' && steps.keystore.outputs.has_keystore == 'true' }}
@@ -138,11 +138,11 @@ jobs:
             -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
             -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
           rm -f app/release.keystore
-          cp app/build/outputs/apk/release/app-release.apk ../SMPN1-Arjawinangun-release.apk
+          cp app/build/outputs/apk/release/app-release.apk ../SMPN21-Arjawinangun-release.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SMPN1-Arjawinangun-APK
-          path: SMPN1-Arjawinangun*.apk
+          name: SMPN21-Arjawinangun-APK
+          path: SMPN21-Arjawinangun*.apk
           retention-days: 30
